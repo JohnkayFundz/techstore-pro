@@ -21,118 +21,11 @@ import {
 import { useCart } from "../../context/CartContext";
 import { useWishlist } from "../../context/WishlistContext";
 import { formatPrice } from "../../utils/formatPrice";
+import { getProductImage, PLACEHOLDER_PRODUCT_IMAGE } from "../../utils/productImage";
 
 import "./ProductCard.css";
 
-/* ==========================================================
-   CONSTANTS
-========================================================== */
-
-const PLACEHOLDER_IMAGE =
-  "/placeholder-product.png";
-
-/* ==========================================================
-   SAFE IMAGE URL
-========================================================== */
-
-const getSafeImageUrl = (value) => {
-  if (typeof value !== "string") {
-    return null;
-  }
-
-  const image = value.trim();
-
-  if (!image) {
-    return null;
-  }
-
-  // Reject old external placeholder URLs.
-  if (image.includes("via.placeholder.com")) {
-    return null;
-  }
-
-  // Reject unsafe image sources.
-  if (
-    image.startsWith("javascript:") ||
-    image.startsWith("data:") ||
-    image.startsWith("blob:")
-  ) {
-    return null;
-  }
-
-  return image;
-};
-
-/* ==========================================================
-   GET PRODUCT IMAGE
-========================================================== */
-
-const getProductImage = (product) => {
-  if (!product) {
-    return PLACEHOLDER_IMAGE;
-  }
-
-  /* --------------------------------------------------------
-     1. Main image
-  -------------------------------------------------------- */
-
-  const mainImage = getSafeImageUrl(
-    product.image
-  );
-
-  if (mainImage) {
-    return mainImage;
-  }
-
-  /* --------------------------------------------------------
-     2. imageUrl
-  -------------------------------------------------------- */
-
-  const imageUrl = getSafeImageUrl(
-    product.imageUrl
-  );
-
-  if (imageUrl) {
-    return imageUrl;
-  }
-
-  /* --------------------------------------------------------
-     3. Images array
-  -------------------------------------------------------- */
-
-  if (Array.isArray(product.images)) {
-    for (const image of product.images) {
-      // String image
-      if (typeof image === "string") {
-        const safeImage =
-          getSafeImageUrl(image);
-
-        if (safeImage) {
-          return safeImage;
-        }
-      }
-
-      // Object image
-      if (
-        image &&
-        typeof image === "object"
-      ) {
-        const safeImage =
-          getSafeImageUrl(image.url);
-
-        if (safeImage) {
-          return safeImage;
-        }
-      }
-    }
-  }
-
-  /* --------------------------------------------------------
-     4. Local fallback
-  -------------------------------------------------------- */
-
-  return PLACEHOLDER_IMAGE;
-};
+const PLACEHOLDER_IMAGE = PLACEHOLDER_PRODUCT_IMAGE;
 
 /* ==========================================================
    PRODUCT CARD
@@ -575,9 +468,9 @@ ProductCard.propTypes = {
 
     name: PropTypes.string,
 
-    image: PropTypes.string,
+    image: PropTypes.oneOfType([PropTypes.string, PropTypes.object]),
 
-    imageUrl: PropTypes.string,
+    imageUrl: PropTypes.oneOfType([PropTypes.string, PropTypes.object]),
 
     images: PropTypes.arrayOf(
       PropTypes.oneOfType([
