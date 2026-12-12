@@ -3,7 +3,7 @@ export const PLACEHOLDER_PRODUCT_IMAGE = "/placeholder-product.svg";
 const getImageUrl = (value) => {
   if (typeof value === "string") {
     const url = value.trim();
-    if (!url || url.includes("via.placeholder.com")) return "";
+    if (!url || url.includes("via.placeholder.com") || /(?:^|\/)placeholder-product\.png(?:$|[?#])/i.test(url)) return "";
     if (/^(javascript|data|blob):/i.test(url)) return "";
     if (!/^https?:\/\//i.test(url) && !url.startsWith("/")) return "";
     return url;
