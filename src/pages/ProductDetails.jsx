@@ -19,6 +19,7 @@ import RatingStars from "../components/RatingStars";
 import { useCart } from "../context/CartContext";
 import { useWishlist } from "../context/WishlistContext";
 import { formatPrice } from "../utils/formatPrice";
+import { getProductImage, PLACEHOLDER_PRODUCT_IMAGE } from "../utils/productImage";
 
 import "./ProductDetails.css";
 import "./ProductDetailsPremium.css";
@@ -78,7 +79,7 @@ function ProductDetails() {
 
   useEffect(() => {
     if (!product) return undefined;
-    setSelectedImage(product.image || product.images?.[0] || product.gallery?.[0] || "");
+    setSelectedImage(getProductImage(product));
     setUserRating(Number(product.rating || 0));
     setQuantity(1);
     document.title = `${product.name} | TechStore Pro`;
@@ -222,7 +223,14 @@ function ProductDetails() {
         <section className="pp-hero">
           <div className="pp-visual pp-reveal">
             {selectedImage ? (
-              <img src={selectedImage} alt={product.name} />
+              <img
+                src={selectedImage || PLACEHOLDER_PRODUCT_IMAGE}
+                alt={product.name}
+                onError={(event) => {
+                  event.currentTarget.onerror = null;
+                  event.currentTarget.src = PLACEHOLDER_PRODUCT_IMAGE;
+                }}
+              />
             ) : (
               <div className="image-placeholder">No Image Available</div>
             )}
