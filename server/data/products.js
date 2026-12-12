@@ -23,9 +23,9 @@ const products = [
     brand: "Apple",
     sku: "APP-MBP-M4-16",
 
-    image: "/placeholder-product.png",
+    image: "/placeholder-product.svg",
 
-    images: ["/placeholder-product.png"],
+    images: ["/placeholder-product.svg"],
 
     features: [
       "Apple M4 Chip",
@@ -67,9 +67,9 @@ const products = [
     brand: "Dell",
     sku: "DEL-XPS15-001",
 
-    image: "/placeholder-product.png",
+    image: "/placeholder-product.svg",
 
-    images: ["/placeholder-product.png"],
+    images: ["/placeholder-product.svg"],
 
     features: [
       "Intel Core i7 Processor",
@@ -111,9 +111,9 @@ const products = [
     brand: "Samsung",
     sku: "SAM-S25-001",
 
-    image: "/placeholder-product.png",
+    image: "/placeholder-product.svg",
 
-    images: ["/placeholder-product.png"],
+    images: ["/placeholder-product.svg"],
 
     features: [
       "6.2-inch AMOLED Display",
@@ -155,9 +155,9 @@ const products = [
     brand: "Apple",
     sku: "APP-IP16P-001",
 
-    image: "/placeholder-product.png",
+    image: "/placeholder-product.svg",
 
-    images: ["/placeholder-product.png"],
+    images: ["/placeholder-product.svg"],
 
     features: [
       "A18 Pro Chip",
@@ -199,9 +199,9 @@ const products = [
     brand: "Sony",
     sku: "SON-WH1000XM6",
 
-    image: "/placeholder-product.png",
+    image: "/placeholder-product.svg",
 
-    images: ["/placeholder-product.png"],
+    images: ["/placeholder-product.svg"],
 
     features: [
       "Advanced Noise Cancellation",
@@ -243,9 +243,9 @@ const products = [
     brand: "Apple",
     sku: "APP-WATCH10-001",
 
-    image: "/placeholder-product.png",
+    image: "/placeholder-product.svg",
 
-    images: ["/placeholder-product.png"],
+    images: ["/placeholder-product.svg"],
 
     features: [
       "Advanced Fitness Tracking",
@@ -287,9 +287,9 @@ const products = [
     brand: "Apple",
     sku: "APP-APP2-001",
 
-    image: "/placeholder-product.png",
+    image: "/placeholder-product.svg",
 
-    images: ["/placeholder-product.png"],
+    images: ["/placeholder-product.svg"],
 
     features: [
       "Active Noise Cancellation",
@@ -331,9 +331,9 @@ const products = [
     brand: "ASUS",
     sku: "ASU-ROG-G16",
 
-    image: "/placeholder-product.png",
+    image: "/placeholder-product.svg",
 
-    images: ["/placeholder-product.png"],
+    images: ["/placeholder-product.svg"],
 
     features: [
       "Intel Core i9 Processor",
@@ -375,9 +375,9 @@ const products = [
     brand: "Logitech",
     sku: "LOG-MX3S-001",
 
-    image: "/placeholder-product.png",
+    image: "/placeholder-product.svg",
 
-    images: ["/placeholder-product.png"],
+    images: ["/placeholder-product.svg"],
 
     features: [
       "8K DPI Tracking",
@@ -419,9 +419,9 @@ const products = [
     brand: "Apple",
     sku: "APP-IPAD-M4",
 
-    image: "/placeholder-product.png",
+    image: "/placeholder-product.svg",
 
-    images: ["/placeholder-product.png"],
+    images: ["/placeholder-product.svg"],
 
     features: [
       "Apple M4 Chip",
@@ -463,9 +463,9 @@ const products = [
     brand: "Samsung",
     sku: "SAM-WATCH7-001",
 
-    image: "/placeholder-product.png",
+    image: "/placeholder-product.svg",
 
-    images: ["/placeholder-product.png"],
+    images: ["/placeholder-product.svg"],
 
     features: [
       "Advanced Health Tracking",
@@ -507,9 +507,9 @@ const products = [
     brand: "Anker",
     sku: "ANK-USBC7-001",
 
-    image: "/placeholder-product.png",
+    image: "/placeholder-product.svg",
 
-    images: ["/placeholder-product.png"],
+    images: ["/placeholder-product.svg"],
 
     features: [
       "7-in-1 Connectivity",
