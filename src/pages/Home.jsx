@@ -15,6 +15,7 @@ import {
 
 import { useProducts } from "../context/ProductContext";
 import ProductCard from "../components/products/ProductCard";
+import { getProductImage, PLACEHOLDER_PRODUCT_IMAGE } from "../utils/productImage";
 
 import "./HomePremium.css";
 
@@ -28,30 +29,6 @@ const CATEGORIES = [
   "Gaming",
   "Tablets",
 ];
-
-const getProductImage = (product) => {
-  const candidates = [
-    product?.image,
-    product?.imageUrl,
-    ...(Array.isArray(product?.images)
-      ? product.images.map((image) =>
-          typeof image === "string" ? image : image?.url
-        )
-      : []),
-  ];
-
-  return (
-    candidates.find(
-      (image) =>
-        typeof image === "string" &&
-        image.trim() &&
-        !image.includes("via.placeholder.com") &&
-        !image.startsWith("javascript:") &&
-        !image.startsWith("data:") &&
-        !image.startsWith("blob:")
-    ) || "/placeholder-product.png"
-  );
-};
 
 const Home = () => {
   const {
@@ -157,6 +134,7 @@ const Home = () => {
                 >
                   <img
                     src={getProductImage(featuredProduct)}
+                    onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = PLACEHOLDER_PRODUCT_IMAGE; }}
                     alt={featuredProduct.name || "Featured technology product"}
                   />
                 </Link>
@@ -206,7 +184,7 @@ const Home = () => {
                   className={`home-editorial-card home-editorial-card--${index + 1}`}
                 >
                   <span>{product.category || "Technology"}</span>
-                  <img src={getProductImage(product)} alt={product.name || "Product"} />
+                  <img src={getProductImage(product)} alt={product.name || "Product"} onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = PLACEHOLDER_PRODUCT_IMAGE; }} />
                   <strong>{product.name}</strong>
                   <span className="home-editorial-card__link">View product <FiArrowRight aria-hidden="true" /></span>
                 </Link>
