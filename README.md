@@ -1,253 +1,66 @@
-# 🛒 TechStore Pro
+# TechStore Pro
 
-![React](https://img.shields.io/badge/React-19-blue)
-![Vite](https://img.shields.io/badge/Vite-8-purple)
-![Node.js](https://img.shields.io/badge/Node.js-Express-green)
-![MongoDB](https://img.shields.io/badge/MongoDB-Database-brightgreen)
-![JWT](https://img.shields.io/badge/Auth-JWT-orange)
-![License](https://img.shields.io/badge/License-MIT-yellow)
+A full-stack MERN electronics storefront built as a personal portfolio project by **John Kalumba**. The application demonstrates React product discovery, cart and wishlist state, customer authentication, order workflows, an Express REST API, MongoDB models, and an administration area.
 
-**TechStore Pro** is a modern full-stack **MERN e-commerce application** built with React, Node.js, Express.js, and MongoDB.
+> **Demo status:** This is a personal development project, not an operating retail business. It is not currently configured to accept real customer payments. Product catalogue entries may use a designed fallback illustration until real product photographs are supplied. Do not enter real payment details or rely on demo inventory, pricing, orders, or account data for a purchase.
 
-The project demonstrates real-world full-stack development through customer authentication, product discovery, shopping cart management, checkout, order tracking, wishlist functionality, and an administrative dashboard.
+## Live links
 
-It was designed as a production-style application to demonstrate practical frontend, backend, database, authentication, API, and deployment skills.
+- **Frontend:** https://techstore-pro-two.vercel.app/
+- **Backend API:** https://techstore-pro-zonk.onrender.com/
+- **API health:** https://techstore-pro-zonk.onrender.com/health
+- **Repository:** https://github.com/JohnkayFundz/techstore-pro
+- **Portfolio:** https://johnkay-fundz-showcase.vercel.app/
 
----
+The frontend is deployed to Vercel. The Express API is hosted separately on Render and connects to MongoDB Atlas. The frontend requires the `VITE_API_URL` build environment variable.
 
-## 🚀 Live Demo
+## Current capabilities
 
-### 🌐 Frontend
+### Storefront
+- Responsive React interface and client-side routing
+- Product catalogue, category browsing, search and sorting
+- Product details and image gallery
+- Cart and wishlist state
+- Customer registration, sign-in and protected account routes
+- Order creation, order history and order lifecycle screens
+- Recently viewed products and customer-facing UI feedback
 
-https://techstore-pro-two.vercel.app/
+### Administration
+- Protected admin routes and role-aware access
+- Dashboard and store statistics
+- Product and inventory management
+- Order lifecycle management
+- User management and store settings
+- Image upload integration through Cloudinary
 
-### ⚙️ Backend API
+### Backend and security
+- Express REST API with MongoDB/Mongoose
+- Password hashing and JWT-based authentication
+- Cookie-aware requests, CSRF protection and CORS allow-list
+- Helmet security headers, compression and API rate limiting
+- Health endpoint reports application/database readiness
 
-https://techstore-pro-zonk.onrender.com
+## Technology
 
-### 💻 GitHub Repository
+| Layer | Tools |
+|---|---|
+| Frontend | React 19, Vite 8, React Router, Context API |
+| UI | CSS, Framer Motion, Lucide, React Icons |
+| API | Axios |
+| Backend | Node.js, Express 5 |
+| Database | MongoDB Atlas, Mongoose |
+| Authentication | JWT, bcryptjs |
+| Media | Cloudinary |
+| Hosting | Vercel (frontend), Render (API) |
+| Quality | ESLint, Node test runner, GitHub Actions |
 
-https://github.com/JohnkayFundz/techstore-pro
-
----
-
-## 📸 Screenshots
-
-> Screenshots coming soon.
-
-Recommended screenshots:
-
-* 🏠 Homepage
-* 🛍️ Product listing
-* 📦 Product details
-* 🛒 Shopping cart
-* 💳 Checkout
-* 📋 Order history
-* 🛠️ Admin dashboard
-* 📊 Admin management pages
-
----
-
-## 🎯 Project Purpose
-
-TechStore Pro was built to demonstrate practical full-stack development skills, including:
-
-* Building scalable React applications
-* Creating RESTful APIs with Express.js
-* Implementing JWT authentication
-* Protecting routes and resources
-* Managing application state with React Context API
-* Designing MongoDB data models
-* Building CRUD functionality
-* Implementing role-based authorization
-* Connecting frontend applications to backend APIs
-* Deploying full-stack applications
-
----
-
-# ✨ Features
-
-## 👤 Customer Features
-
-* ✅ User registration
-* ✅ User login/logout
-* ✅ JWT authentication
-* ✅ Protected user routes
-* ✅ Browse products
-* ✅ Product search
-* ✅ Category filtering
-* ✅ Product details
-* ✅ Shopping cart
-* ✅ Persistent cart storage
-* ✅ Wishlist functionality
-* ✅ Checkout workflow
-* ✅ Order creation
-* ✅ Order history
-* ✅ Order details
-* ✅ Order cancellation
-* ✅ Responsive design
-
----
-
-## 🛠️ Admin Features
-
-* ✅ Admin dashboard
-* ✅ Store statistics
-* ✅ Product management
-* ✅ Create products
-* ✅ Update products
-* ✅ Delete products
-* ✅ Order management
-* ✅ Update order status
-* ✅ User management
-* ✅ Role-based authorization
-* ✅ Protected admin routes
-
----
-
-# 🏗️ Application Architecture
-
-TechStore Pro uses a **client-server architecture**.
-
-```text
-┌──────────────────────────────┐
-│          React Client        │
-│                              │
-│  Pages • Components • State  │
-│  Context API • Axios • Router│
-└──────────────┬───────────────┘
-               │
-               │ REST API
-               ▼
-┌──────────────────────────────┐
-│      Node.js / Express       │
-│                              │
-│ Auth • Products • Orders     │
-│ Users • Admin • Middleware   │
-└──────────────┬───────────────┘
-               │
-               │ Mongoose
-               ▼
-┌──────────────────────────────┐
-│           MongoDB            │
-│                              │
-│ Users • Products • Orders    │
-└──────────────────────────────┘
-```
-
----
-
-# 🎨 Frontend
-
-The React frontend is responsible for:
-
-* User interface
-* Application routing
-* Product browsing
-* Shopping cart
-* Wishlist
-* Authentication state
-* Checkout workflow
-* Order history
-* API communication
-* Responsive layouts
-
-### Frontend Technologies
-
-* React 19
-* Vite
-* React Router
-* Context API
-* Axios
-* JavaScript
-* HTML5
-* CSS3
-
----
-
-# ⚙️ Backend
-
-The Express.js backend provides the REST API and handles:
-
-* User authentication
-* Password hashing
-* JWT authentication
-* Authorization
-* Product CRUD operations
-* Order creation
-* Order management
-* User management
-* Database operations
-* Request validation
-* Security middleware
-
-### Backend Technologies
-
-* Node.js
-* Express.js
-* MongoDB
-* Mongoose
-* JSON Web Token
-* bcryptjs
-* Cookie Parser
-* Helmet
-* Morgan
-* CORS
-* Multer
-
----
-
-# 🗄️ Database
-
-MongoDB is used as the primary database.
-
-Mongoose provides schema modeling and database interaction.
-
-### Main Collections
-
-```text
-Users
-Products
-Orders
-```
-
----
-
-# 🧰 Tech Stack
-
-| Category            | Technologies              |
-| ------------------- | ------------------------- |
-| Frontend            | React, Vite, React Router |
-| State Management    | Context API               |
-| API Communication   | Axios                     |
-| Backend             | Node.js, Express.js       |
-| Database            | MongoDB, Mongoose         |
-| Authentication      | JWT, bcryptjs             |
-| Security            | Helmet, CORS              |
-| File Uploads        | Multer                    |
-| Image Management    | Cloudinary                |
-| Development         | Git, GitHub               |
-| Frontend Deployment | Vercel                    |
-| Backend Deployment  | Render                    |
-| Database Hosting    | MongoDB Atlas             |
-
----
-
-# 📂 Project Structure
+## Repository layout
 
 ```text
 techstore-pro/
-│
-├── client/
-│   ├── src/
-│   │   ├── api/
-│   │   ├── components/
-│   │   ├── context/
-│   │   ├── pages/
-│   │   └── utils/
-│   │
-│   └── public/
-│
+├── .github/workflows/ci.yml
+├── public/                 # Static assets and product fallback
+├── scripts/                # Project scripts
 ├── server/
 │   ├── config/
 │   ├── controllers/
@@ -255,272 +68,122 @@ techstore-pro/
 │   ├── models/
 │   ├── routes/
 │   ├── scripts/
-│   ├── utils/
 │   └── server.js
-│
+├── src/
+│   ├── api/
+│   ├── components/
+│   ├── context/
+│   ├── pages/
+│   └── utils/
+├── .env.example
 ├── package.json
 └── README.md
 ```
 
----
+## Run locally
 
-# ⚡ Installation & Setup
+Use Node.js 22 LTS (or a supported current Node release) and npm.
 
-## 1. Clone the repository
+### 1. Install dependencies
 
-```bash
-git clone https://github.com/JohnkayFundz/techstore-pro.git
-```
+From the repository root:
 
 ```bash
-cd techstore-pro
-```
-
----
-
-## 2. Install dependencies
-
-Install frontend dependencies:
-
-```bash
-cd client
 npm install
-```
-
-Install backend dependencies:
-
-```bash
-cd ../server
+cd server
 npm install
+cd ..
 ```
 
----
+### 2. Configure the frontend
 
-## 3. Configure environment variables
-
-Create a `.env` file inside the `server` directory.
+Copy the root `.env.example` to `.env` and set:
 
 ```env
-PORT=5000
-NODE_ENV=development
-
-CLIENT_URL=http://localhost:5173
-
-MONGODB_URI=your_mongodb_connection_string
-
-JWT_SECRET=your_secret_key
-JWT_EXPIRES_IN=7d
+VITE_API_URL=http://localhost:5000/api
 ```
 
-Never commit your real `.env` file to GitHub.
+For a deployed frontend, set `VITE_API_URL=https://techstore-pro-zonk.onrender.com/api` in the Vercel project environment before building.
 
----
+### 3. Configure the API
 
-## 4. Start the backend
+Copy `server/.env.example` to `server/.env`. Supply your own values for:
 
-From the `server` directory:
+- `MONGODB_URI`: MongoDB connection string
+- `JWT_SECRET`: a strong random secret (at least 32 characters in production)
+- `CLIENT_URL`: exact frontend origin, e.g. `http://localhost:5173` locally or the Vercel production origin
+- Cloudinary credentials: required for production image uploads
+- OpenAI key: only if the optional AI assistant is enabled
+
+Never commit real `.env` files, API keys, database URIs, or JWT secrets.
+
+### 4. Start the API
+
+In one terminal:
+
+```bash
+cd server
+npm run dev
+```
+
+The API listens on `http://localhost:5000` by default. Check `http://localhost:5000/health` after the database connects.
+
+### 5. Start the frontend
+
+In a second terminal, from the repository root:
 
 ```bash
 npm run dev
 ```
 
-Backend:
+Vite normally serves the app at `http://localhost:5173`.
 
-```text
-http://localhost:5000
-```
+## Quality checks
 
----
-
-## 5. Start the frontend
-
-From the `client` directory:
+From the repository root:
 
 ```bash
-npm run dev
-```
-
-Frontend:
-
-```text
-http://localhost:5173
-```
-
----
-
-# 🔐 Authentication & Authorization
-
-TechStore Pro implements a JWT-based authentication system.
-
-### Security Features
-
-* JWT authentication
-* Protected routes
-* Password hashing with bcryptjs
-* Authentication middleware
-* Admin authorization middleware
-* Role-based access control
-* HTTP security headers with Helmet
-* Environment-based secret configuration
-
-### User Roles
-
-```text
-customer
-admin
-```
-
----
-
-# 📦 API Documentation
-
-## Authentication API
-
-| Method | Endpoint             | Description                    |
-| ------ | -------------------- | ------------------------------ |
-| POST   | `/api/auth/register` | Register a new user            |
-| POST   | `/api/auth/login`    | Login user                     |
-| POST   | `/api/auth/logout`   | Logout user                    |
-| GET    | `/api/auth/me`       | Get current authenticated user |
-
----
-
-## Products API
-
-| Method | Endpoint            | Description          |
-| ------ | ------------------- | -------------------- |
-| GET    | `/api/products`     | Get all products     |
-| GET    | `/api/products/:id` | Get a single product |
-| POST   | `/api/products`     | Create a product     |
-| PUT    | `/api/products/:id` | Update a product     |
-| DELETE | `/api/products/:id` | Delete a product     |
-
-> Product creation, updating, and deletion require administrator authorization.
-
----
-
-## Orders API
-
-| Method | Endpoint                 | Description               |
-| ------ | ------------------------ | ------------------------- |
-| POST   | `/api/orders`            | Create an order           |
-| GET    | `/api/orders/my-orders`  | Get current user's orders |
-| GET    | `/api/orders/:id`        | Get a specific order      |
-| PATCH  | `/api/orders/:id/cancel` | Cancel an order           |
-
----
-
-# 🚀 Deployment
-
-### Frontend
-
-**Vercel**
-
-https://techstore-pro-two.vercel.app/
-
-### Backend
-
-**Render**
-
-https://techstore-pro-zonk.onrender.com
-
-### Database
-
-**MongoDB Atlas**
-
-### Image Management
-
-**Cloudinary**
-
----
-
-# 🧪 Development Commands
-
-### Start frontend
-
-```bash
-npm run dev
-```
-
-### Create production build
-
-```bash
+npm test
+npm run lint
 npm run build
 ```
 
-### Start backend development server
+The GitHub Actions workflow runs frontend lint checks, product-image utility unit tests, a Vite production build, and backend JavaScript syntax validation on pushes and pull requests to `main`.
 
-```bash
-npm run dev
-```
+## Deployment configuration
 
----
+### Vercel frontend
+- Repository: `JohnkayFundz/techstore-pro`
+- Framework: Vite
+- Build command: `npm run build`
+- Output directory: `dist`
+- Required environment variable: `VITE_API_URL`
 
-# 🗺️ Future Improvements
+### Render backend
+- Repository: `JohnkayFundz/techstore-pro`
+- Root directory: `server`
+- Build command: `npm install`
+- Start command: `npm start`
+- Set `NODE_ENV=production`, `MONGODB_URI`, `JWT_SECRET`, `CLIENT_URL`, and the Cloudinary variables in the Render environment.
+- The `/health` endpoint returns HTTP 200 only when MongoDB is connected.
 
-The following features are planned for future versions:
+Do not paste secrets into GitHub issues, source files, or chat messages.
 
-* ⬜ Stripe payment integration
-* ⬜ Product reviews and ratings
-* ⬜ Email notifications
-* ⬜ Advanced analytics dashboard
-* ⬜ Coupon and discount system
-* ⬜ Inventory alerts
-* ⬜ Multi-vendor marketplace
-* ⬜ AI-powered product recommendations
-* ⬜ Advanced product filtering
-* ⬜ Improved order tracking
+## Product images
 
----
+Product records that still contain the legacy `/placeholder-product.png` value are normalized to the SVG fallback by the frontend image helper. Failed remote images also fall back in product cards. The fallback is an illustration, not a product photograph. To make the catalogue presentation-ready, add licensed product photographs and upload them through the configured Cloudinary workflow; verify each image URL before associating it with a product.
 
-# 👨‍💻 Developer
+## Payments and commercial use
 
-## John Kalumba
+No payment gateway is currently configured. Checkout/order screens demonstrate application workflows only. A real store launch would require a verified payment provider integration, webhook signature verification, idempotent payment/order reconciliation, production secrets, tested shipping/tax/refund rules, privacy/terms pages, and end-to-end testing. These steps are intentionally not activated in this personal demo.
 
-**Frontend Developer | React & JavaScript**
+## Developer
 
-I build modern web applications with a focus on clean user interfaces, practical functionality, and full-stack development.
+**John Kalumba** — self-taught React and Full-Stack JavaScript Developer.
 
-### Technical Skills
+- Portfolio: https://johnkay-fundz-showcase.vercel.app/
+- GitHub: https://github.com/JohnkayFundz
 
-* React
-* JavaScript
-* HTML5
-* CSS3
-* Node.js
-* Express.js
-* MongoDB
-* REST APIs
-* Git & GitHub
-* Vite
-* JWT Authentication
+## License
 
----
-
-# 🌐 Links
-
-### Portfolio
-
-https://johnkayfundz.github.io/
-
-### GitHub
-
-https://github.com/JohnkayFundz
-
-### TechStore Pro
-
-https://techstore-pro-two.vercel.app/
-
----
-
-# ⭐ Support
-
-If you find this project useful or interesting, consider giving the repository a ⭐ on GitHub.
-
-Your support is appreciated!
-
----
-
-# 📄 License
-
-This project is licensed under the **MIT License**.
+MIT
