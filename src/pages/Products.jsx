@@ -154,7 +154,7 @@ const Products = () => {
   const resultsText = loading ? "Loading products..." : `Showing ${products.length} of ${totalProducts} products`;
 
   return (
-    <main className="products-page" id="main-content">
+    <main className="products-page">
       <section className="products-page__header">
         <div className="products-page__heading">
           <span className="products-page__eyebrow">SHOP</span>
