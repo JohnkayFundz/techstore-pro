@@ -221,3 +221,7 @@ input:focus, textarea:focus, select:focus { border-color: var(--primary); box-sh
 }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+
+
+/* The shared skip-link target should receive focus without a browser outline. */
+#main-content:focus{outline:none}

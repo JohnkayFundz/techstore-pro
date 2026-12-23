@@ -24,7 +24,7 @@ function Layout() {
       <Toast />
 
       {/* Route Content */}
-      <div className="container">
+      <div className="container" id="main-content" tabIndex={-1}>
         <ErrorBoundary>
           <Outlet />
         </ErrorBoundary>
